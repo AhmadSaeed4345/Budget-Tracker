@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Budget Tracker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <div class="app">
+
+      <h1>Budget Tracker</h1>
+      <p class="subtitle">Track your income and expenses</p>
+
+      <!-- Summary Cards -->
+      <div class="summary">
+        <div class="card">
+          <div class="card-label">Income</div>
+          <div class="card-value income" id="total-income">Rs. 0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Expenses</div>
+          <div class="card-value expense" id="total-expense">Rs. 0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Balance</div>
+          <div class="card-value balance pos" id="balance">Rs. 0</div>
+        </div>
+      </div>
+
+      <!-- Add Transaction Form -->
+      <div class="form-row">
+        <input type="text" id="desc" placeholder="Description (e.g. Salary)" />
+        <input type="number" id="amount" placeholder="Amount" min="0" />
+        <select id="type">
+          <option value="income">Income</option>
+          <option value="expense">Expense</option>
+        </select>
+        <select id="category">
+          <option value="Food">Food</option>
+          <option value="Transport">Transport</option>
+          <option value="Bills">Bills</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Salary">Salary</option>
+          <option value="Other">Other</option>
+        </select>
+        <button onclick="addEntry()">Add +</button>
+      </div>
+
+      <!-- Transaction List -->
+      <div class="section-title">Transactions</div>
+      <div class="list" id="list">
+        <p class="empty">No transactions yet. Add one above!</p>
+      </div>
+
+      <!-- Overview Bars -->
+      <div class="section-title">Overview</div>
+      <div class="bar-wrap">
+        <div class="bar-row">
+          <div class="bar-label">Income</div>
+          <div class="bar-track">
+            <div class="bar-fill income" id="bar-income" style="width: 0%"></div>
+          </div>
+          <div class="bar-pct" id="pct-income">0%</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Expenses</div>
+          <div class="bar-track">
+            <div class="bar-fill expense" id="bar-expense" style="width: 0%"></div>
+          </div>
+          <div class="bar-pct" id="pct-expense">0%</div>
+        </div>
+      </div>
+
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
